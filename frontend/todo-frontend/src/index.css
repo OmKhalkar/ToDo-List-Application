@@ -1,0 +1,347 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+.login-page,
+.todo-page,
+.signup-page {
+  width: 100%;
+  max-width: 540px;
+  padding: 12px;
+}
+
+.login-card,
+.todo-card,
+.signup-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 32px 70px rgba(15, 23, 42, 0.12);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  overflow: hidden;
+}
+
+.login-card:before,
+.todo-card:before,
+.signup-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #6366f1, #38bdf8);
+}
+
+.login-header,
+.todo-header,
+.signup-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-header h2,
+.todo-header h2,
+.signup-header h2 {
+  margin: 0;
+  color: #111827;
+  font-size: clamp(2rem, 1.8vw, 2.25rem);
+}
+
+.login-header p,
+.todo-header p,
+.signup-header p {
+  margin: 0;
+  color: #475569;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+
+.login-input,
+.todo-input,
+.signup-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  font-size: 1rem;
+  color: #111827;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.login-input:focus,
+.todo-input:focus,
+.signup-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.12);
+  transform: translateY(-1px);
+}
+
+.login-button,
+.todo-button,
+.signup-button {
+  width: 100%;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  color: white;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.login-button:hover,
+.todo-button:hover,
+.signup-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(56, 189, 248, 0.24);
+  opacity: 0.96;
+}
+
+.todo-form {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.task-item {
+  padding: 16px 18px;
+  background: #f8fafc;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #0f172a;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.login-footer,
+.signup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.link-button {
+  border: none;
+  background: transparent;
+  color: #4f46e5;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.password-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.password-field .login-input,
+.password-field .signup-input {
+  flex: 1;
+}
+
+.password-toggle {
+  background: transparent;
+  border: none;
+  color: #4f46e5;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 8px;
+  min-width: 60px;
+}
+
+.password-toggle:hover {
+  text-decoration: underline;
+}
+
+.login-card,
+.todo-card,
+.signup-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-card:hover,
+.todo-card:hover,
+.signup-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 42px 96px rgba(15, 23, 42, 0.2);
+}
+
+.login-input:hover,
+.todo-input:hover,
+.signup-input:hover {
+  background: #eff6ff;
+}
+
+.login-button,
+.todo-button,
+.signup-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-button::after,
+.todo-button::after,
+.signup-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55) 0%, transparent 45%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.login-button:hover::after,
+.todo-button:hover::after,
+.signup-button:hover::after {
+  opacity: 1;
+}
+
+.login-button:active,
+.todo-button:active,
+.signup-button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/*.task-item {
+  position: relative;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+*/
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-item:hover {
+  transform: translateX(6px);
+  background: #eef2ff;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.delete-button {
+  /*color: #ffffff;
+  background: linear-gradient(135deg, #f43f5e, #dc2626);
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  min-width: 120px;
+  height: 42px;
+  white-space: nowrap;
+  line-height: 1;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.34);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  margin-left: 0;
+   */
+
+    padding: "10px 18px";
+    borderRadius: "12px";
+    background: "linear-gradient(135deg, #ff4d4d, #e60023)";
+    color: "white";
+    border: "none";
+    cursor: "pointer";
+    fontWeight: "600";
+    fontSize: "14px";
+
+  
+}
+ .delete-button:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  opacity: 0.96;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.45);
+   background: #b91c1c;
+  opacity: 0.98;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(220, 38, 38, 0.4);
+} 
+
+.delete-button:active {
+  transform: translateY(1px);
+}
+
+.delete-button:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 560px) {
+  .todo-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.completed {
+  text-decoration: line-through;
+  color: gray;
+}
